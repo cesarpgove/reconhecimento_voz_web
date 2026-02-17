@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Reconhecimento de Voz</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    text-align: center;
+    padding-top: 100px;
+}
+
+.container {
+    background: rgba(0,0,0,0.4);
+    padding: 40px;
+    border-radius: 20px;
+    width: 300px;
+    margin: auto;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #00c6ff;
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #0072ff;
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🎤 Reconhecimento de Voz</h1>
+        <button id="btn">Falar</button>
+        <p id="resultado">Texto aparecerá aqui...</p>
+    </div>
+
+    <script>
+        InitWebSocket()
+        function InitWebSocket(){}
+        Socket = new WebSocket('ws://'+window.location.hostname+':81/'); 
+
+        const btn = document.getElementById("btn");
+const resultado = document.getElementById("resultado");
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+const recognition = new SpeechRecognition();
+recognition.lang = "pt-PT"; 
+recognition.continuous = false;
+
+btn.addEventListener("click", () => {
+    recognition.start();
+});
+
+recognition.onresult = (event) => {
+    const texto = event.results[0][0].transcript;
+    resultado.textContent = texto;
+
+    // Exemplo de comando
+    if (texto.includes("ligar luz")) {
+        alert("Sistema de iluminação ativado!");
+    }
+
+    if (texto.includes("ligar irrigação")) {
+        alert("Sistema de irrigação ativado!");
+    }
+};
+
+    </script>
+</body>
+</html>
